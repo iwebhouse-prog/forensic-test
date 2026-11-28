@@ -1,0 +1,5 @@
+cryptography>=42
+openai>=1.40
+pytest>=8
+huggingface_hub>=0.24
+# 다음 단계(임베딩·분류기)에서 추가 예정: sentence-transformers, faiss-cpu, transformers, datasets

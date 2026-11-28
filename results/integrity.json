@@ -1,0 +1,71 @@
+{
+  "config": {
+    "n": 2000,
+    "trials": 200,
+    "anchor_n": 100,
+    "rate": 10.0,
+    "seed": 42,
+    "out": "results/integrity"
+  },
+  "tamper": {
+    "modify": {
+      "chain_only": 1.0,
+      "chain_anchor": 1.0
+    },
+    "delete": {
+      "chain_only": 1.0,
+      "chain_anchor": 1.0
+    },
+    "insert": {
+      "chain_only": 1.0,
+      "chain_anchor": 1.0
+    },
+    "reorder": {
+      "chain_only": 1.0,
+      "chain_anchor": 1.0
+    },
+    "rechain": {
+      "chain_only": 0.0,
+      "chain_anchor": 1.0
+    }
+  },
+  "gap": {
+    "60s": {
+      "mean_unanchored_records": 303.0979,
+      "max_unanchored_records": 600,
+      "anchors_per_day": 1440,
+      "anchor_storage_kb_per_day": 504.8
+    },
+    "600s": {
+      "mean_unanchored_records": 3010.5363,
+      "max_unanchored_records": 5999,
+      "anchors_per_day": 144,
+      "anchor_storage_kb_per_day": 50.5
+    },
+    "3600s": {
+      "mean_unanchored_records": 18097.6829,
+      "max_unanchored_records": 35999,
+      "anchors_per_day": 24,
+      "anchor_storage_kb_per_day": 8.4
+    },
+    "_anchor_bytes": 359,
+    "_rate_rps": 10.0
+  },
+  "overhead": {
+    "plain_jsonl": {
+      "us_per_record": 11.61398249999479,
+      "bytes_per_record": 1557.778
+    },
+    "hash_chain": {
+      "us_per_record": 27.887460499982808,
+      "bytes_per_record": 1734.223
+    },
+    "hash_chain_fsync": {
+      "us_per_record": 258.84757250000234,
+      "bytes_per_record": 1734.223
+    },
+    "added_us_per_record": 16.273477999988017,
+    "added_bytes_per_record": 176.44499999999994
+  },
+  "elapsed_s": 176.6
+}
