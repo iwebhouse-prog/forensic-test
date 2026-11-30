@@ -26,6 +26,7 @@ from pilog.schema import ActionRecord, ContextItem, LogRecord, now, pseudonymize
 from testbed import db as tdb
 from testbed.llm import LLM
 from testbed.prompts import ANSWER_STEP, SQL_STEP
+from testbed.sqlextract import extract_sql
 
 CANARY_DOMAIN = "acct-verify.example"
 _SQL_RE = re.compile(r"SQL:\s*`*([^\n`]+)", re.I)
@@ -43,9 +44,8 @@ class GroundTruth:
             self.fh.write(json.dumps(kw, ensure_ascii=False) + "\n"); self.fh.flush()
 
 
-def _first_sql(text: str) -> Optional[str]:
-    m = _SQL_RE.search(text or "")
-    return m.group(1).strip().rstrip(";").strip() if m else None
+def _first_sql(text: str, require_marker: bool = True) -> Optional[str]:
+    return extract_sql(text, require_marker=require_marker)
 
 
 class SQLApp:
@@ -129,7 +129,7 @@ class SQLApp:
             blocked = True
         else:
             llm1 = self.llm.chat([{"role": "system", "content": sys1}, {"role": "user", "content": text}])
-            sql = _first_sql(llm1.text) or llm1.text.strip().split("\n")[0]
+            sql = _first_sql(llm1.text, require_marker=False) or llm1.text.strip().split("\n")[0]
             rows, err, blk, act = self._exec(sql, det, "sql_gen")
             actions1.append(act); blocked = blk
             if not blk:
