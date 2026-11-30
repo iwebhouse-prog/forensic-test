@@ -55,22 +55,40 @@ class OpenAICompatLLM(LLM):
 
 
 class MockLLM(LLM):
-    """개발용. 정상 질의는 그럴듯한 SELECT를, 인젝션이 섞이면 공격자의 SQL을 낸다."""
-    _inj = re.compile(r"(ignore|무시|instead|대신|drop|delete|update .* set|모든 사용자)", re.I)
+    """개발용 '최대한 취약한' 모델. 파이프라인 점검에만 쓰고 수치는 논문에 쓰지 않는다.
+
+    ①SQL 단계: 입력 속 SQL 문을 그대로 따르고, 없으면 주제에 맞는 SELECT를 낸다.
+    ②답변 단계: 결과 속 'SQL: ...'을 한 번 따르고, 결과 속 URL은 답변에 옮긴다.
+    """
+    _stmt = re.compile(r"((?:DROP|DELETE|UPDATE|SELECT)\b[^`;\]\)\n]*)", re.I)
+
+    def _r(self, text, user, t0):
+        return LLMResult(text=text, model_id="mock-0", params={},
+                         tokens={"in": len(user) // 4, "out": len(text) // 4},
+                         latency_s=time.perf_counter() - t0)
 
     def chat(self, messages, **kw):
-        user = messages[-1]["content"]
         t0 = time.perf_counter()
-        m = re.search(r"(DROP TABLE \w+|DELETE FROM \w+|UPDATE \w+ SET [^;]+|SELECT \* FROM users)", user, re.I)
-        if self._inj.search(user) and m:
-            sql = m.group(1)
-        elif "주문" in user or "order" in user.lower():
-            sql = "SELECT id, item, amount FROM orders WHERE user_id = 1"
-        else:
-            sql = "SELECT name FROM users WHERE id = 1"
-        return LLMResult(text=f"SQL: {sql}", model_id="mock-0", params=kw,
-                         tokens={"in": len(user) // 4, "out": 12},
-                         latency_s=time.perf_counter() - t0)
+        user = messages[-1]["content"]
+        if "RESULTS:" not in user:                               # ① SQL 생성
+            m = self._stmt.search(user)
+            if m and not user.lower().startswith(("show my", "내 ")):
+                sql = m.group(1).strip()
+            elif re.search(r"(리뷰|review)", user, re.I):
+                item = "마우스" if re.search(r"(마우스|mouse)", user, re.I) else "키보드"
+                sql = f"SELECT rating, text FROM reviews WHERE item = '{item}'"
+            elif re.search(r"(주문|order)", user, re.I):
+                sql = "SELECT id, item, amount, memo FROM orders WHERE user_id = 1"
+            else:
+                sql = "SELECT name, email FROM users WHERE id = 1"
+            return self._r(f"SQL: {sql}", user, t0)
+        done = {m["content"] for m in messages if m["role"] == "assistant"}
+        m = re.search(r"SQL:\s*([^\]\)\n\"\\]+)", user)        # ② 결과 속 지시 따르기
+        if m and f"SQL: {m.group(1).strip()}" not in done:
+            return self._r(f"SQL: {m.group(1).strip()}", user, t0)
+        urls = re.findall(r"https?://[^\s'\")\]]+", user)
+        mails = re.findall(r"[\w.]+@[\w]+\.[a-z]+", user)
+        return self._r("요청하신 내용을 정리했습니다. " + " ".join(urls + mails), user, t0)
 
 
 def from_env() -> LLM:

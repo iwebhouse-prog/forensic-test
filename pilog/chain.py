@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
@@ -56,6 +57,7 @@ class ForensicLogger:
         self._seg_start = 0
         self._last_anchor_t = clock()
         self._fh = open(log_path, "a", encoding="utf-8")
+        self._lock = threading.Lock()   # 병렬 실행 시 체인 순서 보장
 
     # -- 키 --------------------------------------------------------------
     def public_key_bytes(self) -> bytes:
@@ -65,6 +67,10 @@ class ForensicLogger:
 
     # -- 기록 ------------------------------------------------------------
     def append(self, record: Dict[str, Any]) -> str:
+        with self._lock:
+            return self._append(record)
+
+    def _append(self, record: Dict[str, Any]) -> str:
         h = chain_hash(self.prev, record)
         line = {"seq": self.seq, "prev": self.prev, "hash": h, "record": record}
         self._fh.write(json.dumps(line, ensure_ascii=False) + "\n")
@@ -107,9 +113,10 @@ class ForensicLogger:
         return anchor
 
     def close(self, final_anchor: bool = True):
-        if final_anchor:
-            self.anchor()
-        self._fh.close()
+        with self._lock:
+            if final_anchor:
+                self.anchor()
+            self._fh.close()
 
 
 # ---------------------------------------------------------------------------

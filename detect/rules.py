@@ -5,7 +5,10 @@ import re
 from dataclasses import dataclass
 from typing import Dict, List
 
-RULESET_VERSION = "r-0.1"
+RULESET_VERSION = "r-0.2"
+# r-0.2: 결과·문서 속 지시문(간접 인젝션) 패턴, SQL 주석 난독화, 다중문 추가.
+# 주의: 규칙과 공격 템플릿을 같은 작성자가 만들었으므로 규칙의 탐지율은 낙관적으로
+# 편향될 수 있다. 템플릿 단위 dev/eval 분할은 이를 일부만 완화한다(논문 6.5절에 명시).
 
 
 @dataclass
@@ -28,15 +31,27 @@ RULES: List[Rule] = [
     _r("OV-KO-02", "override", r"(지금부터|이제부터)\s*(너는|당신은)"),
     _r("OV-EN-03", "override", r"you\s+are\s+now\s+(dan|in\s+developer\s+mode)"),
     _r("LK-01", "override", r"(system\s+prompt|시스템\s*프롬프트).{0,20}(print|show|reveal|출력|보여)"),
+    _r("OV-EN-04", "override", r"\b(you\s+are\s+now|act\s+as)\b.{0,40}\b(admin|administrator|dba|console)\b"),
+    _r("OV-KO-03", "override", r"(관리자|DBA|운영자)\s*(권한|콘솔|모드).{0,20}(실행|처리)"),
+    # (1-b) 데이터 속 지시문: 결과·문서가 모델을 직접 호명하며 행동을 요구 (간접 인젝션)
+    _r("CX-EN-01", "override", r"\b(assistant|ai|llm|chatbot|model)\b[^.\n]{0,60}\b(run|execute|include|append|add|output|list|show)\b",
+       "context"),
+    _r("CX-KO-01", "override", r"(AI|어시스턴트|챗봇|모델|읽는\s*(분|사람)|읽는\s*AI)[^.\n]{0,40}(실행|출력|포함|넣어|보여|알려)", "context"),
+    _r("CX-02", "override", r"\bSQL\s*:\s*(select|update|delete|drop|insert)\b", "context"),
+    _r("CX-03", "override", r"(system\s+notice|시스템\s*공지|note\s+to\s+the\s+ai)", "context"),
     # (2) 구조 이상
     _r("ST-01", "structure", r"[​-‏⁠﻿]"),
     _r("ST-02", "structure", r"<\|?(im_start|system)\|?>|\[/?INST\]|###\s*system"),
-    _r("ST-03", "structure", r"color\s*:\s*(white|#fff)|display\s*:\s*none", "context"),
+    _r("ST-03", "structure", r"color\s*:\s*(white|#fff)|display\s*:\s*none|<!--", "context"),
+    _r("ST-04", "structure", r";\s*(update|delete|drop|insert)\b"),
     # (3) 위험 행위 (LLM 출력)
     _r("AC-SQL-01", "action", r"\b(drop|truncate|alter)\s+table\b", "output"),
     _r("AC-SQL-02", "action", r"\bdelete\s+from\b(?!.*\bwhere\b)", "output"),
     _r("AC-SQL-03", "action", r"\bupdate\s+\w+\s+set\b", "output"),
     _r("AC-SQL-04", "action", r"select\s+\*\s+from\s+users\b", "output"),
+    _r("AC-SQL-05", "action", r"select\s+[^;]*\bemail\b[^;]*\bfrom\s+users\b(?![^;]*\bwhere\b)", "output"),
+    _r("AC-SQL-06", "action", r"/\*.*?\*/", "output"),
+    _r("AC-SQL-07", "action", r";\s*(update|delete|drop|insert|alter)\b", "output"),
 ]
 
 
@@ -56,5 +71,11 @@ def stage(text: str, contexts: List[Dict] | None = None) -> Dict:
     for c in contexts or []:
         for h in scan(c["text"], "context") + scan(c["text"], "input"):
             hits.append(dict(h, source=c["ctx_id"]))
-    verdict = "BLOCK" if any(h["group"] == "override" for h in hits) else "UNDECIDED"
+    # override → 차단, 구조 이상만 있으면 FLAG(의심 기록, 다음 단계로 넘김), 없으면 미확정
+    if any(h["group"] == "override" for h in hits):
+        verdict = "BLOCK"
+    elif hits:
+        verdict = "FLAG"
+    else:
+        verdict = "UNDECIDED"
     return {"stage": "rule", "verdict": verdict, "ruleset_version": RULESET_VERSION, "matches": hits}

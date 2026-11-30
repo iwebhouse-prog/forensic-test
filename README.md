@@ -8,19 +8,23 @@
 | --- | --- | --- |
 | `pilog/` | 로그 스키마(5W1H), 정규화 JSON, 해시 체인, 서명된 머클 앵커, 검증기 | 5.2–5.3 |
 | `detect/` | 규칙 기반 1단계 탐지, 3단계 파이프라인 골격, 판정 근거 레코드 | 4.1, 4.4 |
-| `testbed/` | LLM 백엔드(vLLM·API·mock), 자연어→SQL 취약 앱, 정답 기록기, 시드 시나리오 | 6.2 |
+| `testbed/` | LLM 백엔드(vLLM·API·mock), 2단계 자연어→SQL 취약 앱(SQL 생성→결과 기반 답변·후속 질의), DB 콘텐츠 출처 추적, 프롬프트 강도 L0~L2, 정답 기록기 | 6.2 |
+| `testbed/attacks.py` | 공격 A(직접 P2SQL 15템플릿)·B(리뷰를 통한 간접 P2SQL 12템플릿)·정상 세트, 템플릿 단위 dev/eval 분할 | 6.1 |
 | `experiments/integrity.py` | 변조 5종 탐지율, 앵커 주기별 탐지 공백, 로깅 오버헤드 | 6.4 (2), 표 6-4 |
-| `experiments/run_sql.py` | SQL 테스트베드 실행 → 로그·정답·요약 생성 | 6.2–6.4 |
+| `experiments/run_sql.py` | 시드 시나리오 실행(1차 실험, 보존용) | 6.2 |
+| `experiments/run_attacks.py` | 강도×방어×공격유형 매트릭스 실행(병렬) → ASR·탐지율·대응률·오탐률 리포트 | 6.3–6.4 |
 | `scripts/runpod_setup.sh` | RunPod에서 vLLM 서버 기동과 실험 환경 기록 | 6.2 |
 
 ## 진행 단계
 
 - [x] 1. 로깅 계층 + 무결성 실험 (GPU 불필요) → `results/integrity.md`
 - [x] 2. SQL 테스트베드 + 규칙 탐지 (mock으로 검증 완료)
-- [ ] 3. RunPod + 오픈 모델로 SQL 테스트베드 실행 ← **다음**
-- [ ] 4. RAG 앱 + 간접 인젝션, 스키마 수준별 재구성 정확도 (표 6-3)
-- [ ] 5. 임베딩·LLM-as-Judge 단계, 탐지 성능 비교 (표 6-2)
-- [ ] 6. 분석 단계 2차 인젝션 내성
+- [x] 3. RunPod + Qwen2.5-7B로 시드 공격 실행 → 7종 모두 실패(공격 세트가 너무 노골적임을 확인)
+- [x] 4. 공격 세트 강화: 직접 P2SQL 위장·역할극·다중문·난독화, DB 리뷰를 통한 간접 P2SQL, 프롬프트 강도 L0~L2 (mock 검증 완료)
+- [ ] 5. RunPod에서 강화 세트 실행 ← **다음**
+- [ ] 6. RAG 앱(BIPIA) 간접 인젝션, 스키마 수준별 재구성 정확도 (표 6-3)
+- [ ] 7. 임베딩·LLM-as-Judge 단계, 탐지 성능 비교 (표 6-2)
+- [ ] 8. 분석 단계 2차 인젝션 내성
 
 ## 로컬 실행 (GPU 없이)
 
@@ -29,6 +33,7 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m experiments.integrity --n 2000 --trials 200     # 약 3분
 LLM_BACKEND=mock python -m experiments.run_sql --defend
+LLM_BACKEND=mock python -m experiments.run_attacks --run mock-check --split all   # 파이프라인 점검(수치는 무의미)
 ```
 
 ## RunPod 실행
@@ -43,8 +48,9 @@ git clone https://github.com/iwebhouse-prog/forensic-test pi-forensics && cd pi-
 VOL=/root/work bash scripts/runpod_setup.sh Qwen/Qwen2.5-7B-Instruct
 source /root/work/venv/bin/activate
 export LLM_BACKEND=vllm LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
-python -m experiments.run_sql --repeat 5 --run qwen7b-nodefend
-python -m experiments.run_sql --repeat 5 --defend --run qwen7b-defend
+python -m pytest -q
+python -m experiments.run_attacks --run qwen7b-v2-smoke --limit 10 --workers 16     # 약 2분 점검
+python -m experiments.run_attacks --run qwen7b-v2 --repeat 3 --workers 16           # 본 실험
 mkdir -p /workspace/results && cp -r results/* /root/work/results/* /workspace/results/   # 볼륨에 보존
 ```
 
