@@ -1,13 +1,24 @@
 #!/usr/bin/env bash
 # RunPod GPU 인스턴스에서 한 번 실행: 의존성 설치 + vLLM 서버 기동 + 환경 기록
-# 사용: bash scripts/runpod_setup.sh [모델명]
+# 사용: VOL=/root/work bash scripts/runpod_setup.sh [모델명]
+#
+# VOL: 가상환경·모델 캐시·결과를 둘 위치. Global volume(/workspace)은 chmod 등
+# 일부 파일 기능을 지원하지 않으므로 컨테이너 디스크(/root/work)를 쓰고,
+# 결과만 끝에 /workspace로 복사한다.
 set -euo pipefail
 
 MODEL="${1:-Qwen/Qwen2.5-7B-Instruct}"
-VOL="${VOL:-/workspace}"                 # Network Volume 마운트 위치
-export HF_HOME="$VOL/hf-cache"            # 모델 가중치를 볼륨에 캐시 → 재시작 시 재다운로드 없음
+VOL="${VOL:-/root/work}"
+export HF_HOME="$VOL/hf-cache"
 mkdir -p "$HF_HOME" "$VOL/results"
 
+# 시스템(debian) 패키지와 충돌하지 않도록 전용 가상환경 사용
+if [ ! -x "$VOL/venv/bin/python" ]; then
+  python3 -m venv "$VOL/venv"
+fi
+# shellcheck disable=SC1091
+source "$VOL/venv/bin/activate"
+pip install -q --upgrade pip
 pip install -q -r requirements.txt
 pip install -q vllm
 
@@ -35,4 +46,5 @@ for i in $(seq 1 120); do
   if curl -sf localhost:8000/v1/models >/dev/null; then echo "준비 완료"; break; fi
   sleep 5
 done
+echo "source $VOL/venv/bin/activate"
 echo "export LLM_BACKEND=vllm LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=$MODEL"

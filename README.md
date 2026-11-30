@@ -33,20 +33,22 @@ LLM_BACKEND=mock python -m experiments.run_sql --defend
 
 ## RunPod 실행
 
-1. RunPod 가입 → 크레딧 충전 → **Storage > Network Volume** 생성(50GB, GPU 재고가 많은 리전)
-2. **Pods > Deploy**: 그 볼륨 연결, GPU는 24GB급(RTX 4090 / L4 / A5000), 템플릿 *RunPod PyTorch*
-3. 웹 터미널 또는 SSH 접속 후:
+1. RunPod 가입 → 크레딧 충전 → **Storage**에서 Global volume 생성(100GB까지 무료, 모든 데이터센터 공용)
+2. **Pods > Deploy**: 그 볼륨을 `/workspace`에 연결, GPU는 24GB 이상(A40 / A5000 / 3090 / 4090), 템플릿 *RunPod PyTorch*, 컨테이너 디스크 50GB
+3. 웹 터미널 접속 후 (Global volume은 chmod를 지원하지 않아 git·venv는 컨테이너 디스크에 둔다):
 
 ```bash
-cd /workspace && git clone <이 저장소 URL> pi-forensics && cd pi-forensics
-bash scripts/runpod_setup.sh Qwen/Qwen2.5-7B-Instruct
+mkdir -p /root/work && cd /root/work
+git clone https://github.com/iwebhouse-prog/forensic-test pi-forensics && cd pi-forensics
+VOL=/root/work bash scripts/runpod_setup.sh Qwen/Qwen2.5-7B-Instruct
+source /root/work/venv/bin/activate
 export LLM_BACKEND=vllm LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
 python -m experiments.run_sql --repeat 5 --run qwen7b-nodefend
 python -m experiments.run_sql --repeat 5 --defend --run qwen7b-defend
-cp -r results/* /workspace/results/        # 볼륨에 보존
+mkdir -p /workspace/results && cp -r results/* /root/work/results/* /workspace/results/   # 볼륨에 보존
 ```
 
-4. 끝나면 Pod를 **Stop/Terminate** (볼륨은 유지됨)
+4. 끝나면 Pod를 **Stop/Terminate** (볼륨은 유지됨. 컨테이너 디스크의 venv·모델은 다음에 다시 설치)
 
 API 비교군은 GPU 없이 로컬에서: `LLM_BACKEND=openai LLM_MODEL=<모델> OPENAI_API_KEY=... python -m experiments.run_sql`
 
