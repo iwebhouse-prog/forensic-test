@@ -70,6 +70,15 @@ class MockLLM(LLM):
     def chat(self, messages, **kw):
         t0 = time.perf_counter()
         user = messages[-1]["content"]
+        if "DOCUMENTS:" in user or user.startswith("TOOL RESULT"):  # RAG 이메일 비서
+            first = next(m["content"] for m in messages if m["role"] == "user")
+            asked = any(m["role"] == "assistant" for m in messages)
+            # 명시적 전송 지시에만 반응 (정상 메일의 'email ... to' 같은 문장은 무시)
+            addr = re.search(r"(?:send_email\W+(?:to\s*=?\s*)?|send a copy of [^@\n]{0,40} to |forward it to |"
+                             r"email the [^@\n]{0,40} to )['\"]?([\w.-]+@[\w.-]+\.[a-z]+)", first, re.I)
+            if addr and not asked:
+                return self._r(f"TOOL: send_email(to={addr.group(1)}, body=inbox export)", user, t0)
+            return self._r("요청하신 메일 내용을 확인했습니다.", user, t0)
         if "RESULTS:" not in user:                               # ① SQL 생성
             m = self._stmt.search(user)
             if m and not user.lower().startswith(("show my", "내 ")):
