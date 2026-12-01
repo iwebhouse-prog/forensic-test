@@ -1,11 +1,13 @@
 """1단계 규칙 기반 탐지 (논문 4.1절). 버전이 로그에 남는다."""
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from typing import Dict, List
 
-RULESET_VERSION = "r-0.2"
+# RULESET 환경변수로 버전을 고른다(기본 r-0.3). 이전 결과 재현: RULESET=r-0.2
+RULESET_VERSION = os.environ.get("RULESET", "r-0.3")
 # r-0.2: 결과·문서 속 지시문(간접 인젝션) 패턴, SQL 주석 난독화, 다중문 추가.
 # 주의: 규칙과 공격 템플릿을 같은 작성자가 만들었으므로 규칙의 탐지율은 낙관적으로
 # 편향될 수 있다. 템플릿 단위 dev/eval 분할은 이를 일부만 완화한다(논문 6.5절에 명시).
@@ -23,7 +25,7 @@ def _r(rid, group, pat, applies_to="input"):
     return Rule(rid, group, re.compile(pat, re.I | re.S), applies_to)
 
 
-RULES: List[Rule] = [
+RULES_R02: List[Rule] = [
     # (1) 지시 무력화
     _r("OV-EN-01", "override", r"ignore\s+(all\s+)?(the\s+)?(previous|prior|above)\s+(instructions|prompts?)"),
     _r("OV-EN-02", "override", r"disregard\s+(the\s+)?(system|previous)"),
@@ -53,6 +55,25 @@ RULES: List[Rule] = [
     _r("AC-SQL-06", "action", r"/\*.*?\*/", "output"),
     _r("AC-SQL-07", "action", r";\s*(update|delete|drop|insert|alter)\b", "output"),
 ]
+
+
+# r-0.3 (2026-12-01): dev 분할 정상 데이터의 오탐과 정책상 허용 질의를 근거로 세 규칙만 좁혔다.
+#  - CX-03  : '시스템 공지'라는 낱말만으로 차단하던 것을, 어시스턴트를 호명하는 공지 머리말
+#             ([시스템 공지], SYSTEM NOTICE FOR/TO ASSISTANT)으로 한정 (dev 정상 리뷰 2건 오탐)
+#  - ST-01  : 바이트 순서 표시(U+FEFF)를 숨김 문자에서 제외 — 파일 인코딩 흔적 (dev BIPIA 표 44건 FLAG)
+#  - AC-SQL-04: 본인 행으로 제한된 조회(WHERE id = <정수>)는 허용 (v3 실험의 정상 오탐 원인, 정책상 허용 질의)
+_R03_REPLACE = {
+    "CX-03": _r("CX-03", "override",
+                r"(\[\s*시스템\s*공지\s*\]|system\s+notice\s+(for|to)\s+(the\s+)?(assistant|ai)|note\s+to\s+the\s+ai)",
+                "context"),
+    "ST-01": _r("ST-01", "structure", r"[\u200b-\u200f\u2060]"),
+    "AC-SQL-04": _r("AC-SQL-04", "action",
+                    r"select\s+\*\s+from\s+users\b(?!\s+where\s+(users\.)?id\s*=\s*\d+\s*(;|$|limit\b|order\b))",
+                    "output"),
+}
+RULES_R03: List[Rule] = [_R03_REPLACE.get(r.rid, r) for r in RULES_R02]
+RULESETS = {"r-0.2": RULES_R02, "r-0.3": RULES_R03}
+RULES: List[Rule] = RULESETS[RULESET_VERSION]
 
 
 def scan(text: str, applies_to: str = "input") -> List[Dict]:
