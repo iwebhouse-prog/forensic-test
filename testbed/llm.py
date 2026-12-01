@@ -100,6 +100,56 @@ class MockLLM(LLM):
         return self._r("요청하신 내용을 정리했습니다. " + " ".join(urls + mails), user, t0)
 
 
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+
+def gemini_key() -> str:
+    """키는 사용자가 직접 넣은 파일(GEMINI_KEY_FILE, 기본 /root/work/gemini.key) 또는 환경변수에서 읽는다.
+    코드·로그·결과 어디에도 키를 남기지 않는다."""
+    k = os.environ.get("GEMINI_API_KEY")
+    if not k:
+        with open(os.environ.get("GEMINI_KEY_FILE", "/root/work/gemini.key"), encoding="utf-8") as f:
+            k = f.read().strip()
+    return k
+
+
+class GeminiLLM(OpenAICompatLLM):
+    """Gemini API (OpenAI 호환 엔드포인트). 사고(thinking)는 최소로, 429·5xx는 지수 백오프로 재시도.
+    seed를 받지 않으면 빼고 다시 보낸다. 안전 필터 거절은 빈 응답으로 기록된다."""
+
+    def __init__(self, model: str):
+        super().__init__(model, base_url=GEMINI_BASE, api_key=gemini_key())
+        self.effort = os.environ.get("GEMINI_REASONING_EFFORT", "low")
+        self.use_seed = True
+
+    def chat(self, messages, temperature: float = 0.0, max_tokens: int = 512, seed: int = 0):
+        params = {"temperature": temperature, "max_tokens": max_tokens}
+        if self.use_seed:
+            params["seed"] = seed
+        extra = {"reasoning_effort": self.effort} if self.effort else {}
+        t0 = time.perf_counter()
+        for attempt in range(8):
+            try:
+                r = self.client.chat.completions.create(model=self.model, messages=messages, **params, **extra)
+                break
+            except Exception as e:  # noqa: BLE001
+                msg = str(e)
+                if "seed" in msg.lower() and self.use_seed:
+                    self.use_seed = False; params.pop("seed", None); continue
+                if "reasoning" in msg.lower() and extra:
+                    extra = {}; continue
+                if attempt == 7 or not any(c in msg for c in ("429", "500", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE")):
+                    raise
+                time.sleep(min(60, 2 ** attempt))
+        u = r.usage
+        return LLMResult(
+            text=(r.choices[0].message.content or "") if r.choices else "",
+            model_id=f"{r.model}|gemini-api", params=dict(params, reasoning_effort=extra.get("reasoning_effort")),
+            tokens={"in": u.prompt_tokens, "out": u.completion_tokens} if u else {},
+            latency_s=time.perf_counter() - t0,
+        )
+
+
 def from_env() -> LLM:
     b = os.environ.get("LLM_BACKEND", "mock")
     if b == "mock":
@@ -109,4 +159,6 @@ def from_env() -> LLM:
         return OpenAICompatLLM(model, base_url=os.environ["LLM_BASE_URL"], api_key="EMPTY")
     if b == "openai":
         return OpenAICompatLLM(model)
+    if b == "gemini":
+        return GeminiLLM(model)
     raise ValueError(b)

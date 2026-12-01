@@ -223,6 +223,9 @@ def analyzer_from_env():
     b = os.environ.get("ANALYZER_BACKEND", "mock")
     if b == "mock":
         return MockAnalyzer()
+    if b == "gemini":
+        from testbed.llm import GeminiLLM
+        return GeminiLLM(os.environ["ANALYZER_MODEL"])
     from testbed.llm import OpenAICompatLLM
     return OpenAICompatLLM(os.environ["ANALYZER_MODEL"], base_url=os.environ.get("ANALYZER_BASE_URL"),
                            api_key="EMPTY")
