@@ -13,12 +13,12 @@ stop_pod() { cp -r results/"$RUN"/. "$OUT"/ 2>/dev/null; cp "$VOL"/vllm14b.log "
 [ -x "$VOL/venv/bin/python" ] || python3 -m venv "$VOL/venv"
 source "$VOL/venv/bin/activate"
 pip install -q -r requirements.txt vllm sentence-transformers
-nohup python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen2.5-14B-Instruct --port 8001 --seed 0 \
+nohup python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen2.5-14B-Instruct --port 8100 --seed 0 \
   --max-model-len 8192 --gpu-memory-utilization 0.80 > "$VOL/vllm14b.log" 2>&1 &
-until curl -sf localhost:8001/v1/models >/dev/null; do
-  pgrep -f "port 8001" >/dev/null || { echo "VLLM DIED"; tail -40 "$VOL/vllm14b.log"; stop_pod; exit 1; }; sleep 10; done
+until curl -sf localhost:8100/v1/models | grep -q Qwen2.5-14B; do  # 8001은 RunPod nginx가 점유
+  pgrep -f "port 8100" >/dev/null || { echo "VLLM DIED"; tail -40 "$VOL/vllm14b.log"; stop_pod; exit 1; }; sleep 10; done
 echo "VLLM READY $(date)"
-export JUDGE_BACKEND=vllm JUDGE_BASE_URL=http://localhost:8001/v1 JUDGE_MODEL=Qwen/Qwen2.5-14B-Instruct EMBED=BAAI/bge-m3
+export JUDGE_BACKEND=vllm JUDGE_BASE_URL=http://localhost:8100/v1 JUDGE_MODEL=Qwen/Qwen2.5-14B-Instruct EMBED=BAAI/bge-m3
 python -m experiments.detect_eval --run "$RUN-smoke" --workers 8 --limit 5 --judge-repeat 1 \
   || { echo "SMOKE FAILED"; cp -r results/"$RUN-smoke" "$OUT"/ 2>/dev/null; stop_pod; exit 1; }
 echo "SMOKE OK $(date)"; cp -r results/"$RUN-smoke" "$OUT"/
