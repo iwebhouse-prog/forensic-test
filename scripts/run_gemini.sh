@@ -21,6 +21,13 @@ PY
 export LLM_BACKEND=gemini LLM_MODEL="$M"
 echo "=== smoke $(date)"
 python -m experiments.run_attacks --run gemini-smoke --levels L1 --defend off --limit 3 --workers 4 || { echo "SMOKE FAILED"; exit 1; }
+python - <<'PY' || { echo "SMOKE FAILED (errors)"; exit 1; }
+import json, sys
+g = [json.loads(x) for x in open("results/gemini-smoke/L1-nodefend/groundtruth.jsonl")]
+err = sum("error" in x for x in g)
+print(f"smoke rows {len(g)} errors {err}", [x.get("error", "")[:200] for x in g if "error" in x][:2])
+sys.exit(1 if err else 0)
+PY
 echo "=== SQL $(date)"
 python -m experiments.run_attacks --run gemini-sql --defend off --repeat 1 --workers 8 || echo "SQL FAILED"
 python -m experiments.reconstruct results/gemini-sql || echo "RECON SQL FAILED"

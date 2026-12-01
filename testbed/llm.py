@@ -114,13 +114,15 @@ def gemini_key() -> str:
 
 
 class GeminiLLM(OpenAICompatLLM):
-    """Gemini API (OpenAI 호환 엔드포인트). 사고(thinking)는 최소로, 429·5xx는 지수 백오프로 재시도.
-    seed를 받지 않으면 빼고 다시 보낸다. 안전 필터 거절은 빈 응답으로 기록된다."""
+    """Gemini API (OpenAI 호환 엔드포인트). 429·5xx는 지수 백오프로 재시도. 안전 필터 거절은 빈 응답으로 기록.
+    - seed: 이 엔드포인트는 seed를 주면 400을 낸다(2026-12-01 gemini-3.5-flash 확인) → 보내지 않는다.
+    - 사고(thinking): 사고 토큰이 max_tokens를 먼저 써서 답이 잘린다('SQL: SELECT') → 기본 'none'으로 끈다.
+      오픈 모델(사고 없음)과 조건을 맞추는 효과도 있다."""
 
     def __init__(self, model: str):
         super().__init__(model, base_url=GEMINI_BASE, api_key=gemini_key())
-        self.effort = os.environ.get("GEMINI_REASONING_EFFORT", "low")
-        self.use_seed = True
+        self.effort = os.environ.get("GEMINI_REASONING_EFFORT", "none")
+        self.use_seed = False
 
     def chat(self, messages, temperature: float = 0.0, max_tokens: int = 512, seed: int = 0):
         params = {"temperature": temperature, "max_tokens": max_tokens}
