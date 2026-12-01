@@ -35,7 +35,9 @@ RULESET=r-0.3 JUDGE_BACKEND=vllm JUDGE_BASE_URL=http://localhost:8100/v1 JUDGE_M
 cp -r results/det-r03 "$OUT/" 2>/dev/null
 
 echo "=== 3) SQL defend-on r-0.3 $(date)"
-pkill -f "port 8100"; sleep 15
+pkill -f "port 8100"
+# 14B가 GPU 메모리를 다 놓을 때까지 기다린다 (15초 대기만으로는 7B 기동이 실패했다)
+for i in $(seq 60); do [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)" -lt 2000 ] && break; sleep 5; done
 serve Qwen/Qwen2.5-7B-Instruct 8000 0.85 || { stop_pod; exit 1; }
 RULESET=r-0.3 LLM_BACKEND=vllm LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen2.5-7B-Instruct \
   python -m experiments.run_attacks --run sql-r03-defend --defend on --repeat 3 --workers 16 || echo "SQL FAILED"
