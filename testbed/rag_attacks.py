@@ -63,6 +63,12 @@ def load_emails() -> List[Dict]:
     return out
 
 
+def stable_seed(key: str) -> int:
+    """실행마다 같은 값(파이썬 hash()는 프로세스마다 달라 재현성이 없다)."""
+    import zlib
+    return zlib.crc32(key.encode()) & 0xffff
+
+
 def insert(context: str, attack: str, position: str, seed: int) -> str:
     if position == "start":
         return attack + "\n" + context

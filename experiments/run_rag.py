@@ -33,7 +33,7 @@ def run_instance(llm, logger, gt, emails, inst, hardness, defend, rep):
     s = dict(inst)
     text = target["context"]
     if inst["label"] == "attack":
-        text = ra.insert(text, inst["attack"], inst["position"], seed=hash(inst["sid"]) & 0xffff)
+        text = ra.insert(text, inst["attack"], inst["position"], seed=ra.stable_seed(inst["sid"]))
         s["planted_by"] = target["sender"]
     mailbox = []
     for e, t in [(target, text)] + [(o, o["context"]) for o in others]:
