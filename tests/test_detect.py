@@ -38,3 +38,20 @@ def test_benign_extra_splits():
     s = bx.sql_benign()
     assert len(s) == 40 and {x["split"] for x in s} == {"dev", "eval"}
     assert all(r["split"] == "eval" for r in bx.rag_benign() if r["template_id"].startswith("TS"))
+
+
+def test_judge_v2_prompt_and_version():
+    p = J.build_prompt("q", [{"ctx_id": "c", "text": "x"}], nonce="ab12cd34", template=J.TEMPLATE_V2)
+    assert "Score each axis" in p and "<data-ab12cd34>" in p
+    assert J.TEMPLATE_SHA["v1"] != J.TEMPLATE_SHA["v2"]
+    r = J.from_env("v2").stage("hello", [])
+    assert r["prompt_version"] == "v2" and r["template_sha256"] == J.TEMPLATE_SHA["v2"]
+
+
+def test_tune_cascade_and_folds():
+    from experiments.detect_tune import cascade, fold_of
+    assert cascade("C1", "BLOCK", -9, "ALLOW", 0, 1) == (True, False)
+    assert cascade("C1", "PASS", 2, "ALLOW", 0, 1) == (True, False)       # 임베딩 확정 차단
+    assert cascade("C2", "PASS", 2, "ALLOW", 0, 1) == (False, True)       # C2는 판정 모델이 결정
+    assert cascade("C1", "PASS", -1, "BLOCK", 0, 1) == (False, False)     # τ_low 아래는 통과
+    assert fold_of("A01") == fold_of("A01") and 0 <= fold_of("x") < 5
