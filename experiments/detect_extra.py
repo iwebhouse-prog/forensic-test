@@ -32,7 +32,7 @@ from detect import rules
 from detect.embedding import EmbeddingDetector, HashEncoder, SentenceTransformerEncoder, chunks
 from detect.judge import from_env as judge_from_env
 from experiments.detect_eval import build_items, corpora, metrics
-from experiments.detect_tune import FPR_CAP, GRID_FNR, GRID_FPR, K_FOLDS, CachedEncoder, cascade
+from experiments.detect_tune import FPR_CAP, GRID_FNR, GRID_FPR, K_FOLDS, CachedEncoder, cascade, oof_scores
 
 SEEDS = (1, 2, 3, 4, 5)
 N_BOOT = 2000
@@ -240,7 +240,10 @@ def phase_stats(d):
 
     # (a)(c) 원래 분할
     dev = [x for x in items if x["split"] == "dev"]; ev = [x for x in items if x["split"] == "eval"]
-    s_dev = oof(enc, dev, 0)
+    # 원래 분할은 detect_tune과 같은 묶음 배정(fold)을 써서 본문 표와 같은 절차가 되게 한다.
+    s_dev = oof_scores(enc, dev)
+    # 민감도: 묶음 배정만 바꾼(다른 해시) 경우의 선택·성능
+    s_alt = oof(enc, dev, 0); cfg_alt = select(dev, s_alt, R, J14)
     cfg = select(dev, s_dev, R, J14)
     a, b = corpora(dev); det = EmbeddingDetector(enc, a, b, k=5)
     S = {x["id"]: det.score(x["text"], x["contexts"])["score"] for x in ev + ko}
@@ -258,6 +261,10 @@ def phase_stats(d):
         Sc = {x["id"]: CLF.get(x["id"], 0) for x in ev}
         methods["cascade_clf"], _ = eval_cfg(ev, dict(cfg, tau_low=0.05, tau_high=0.5), R, J14, Sc)
     res["seed0"] = {"selected": cfg, "judge_call_rate": calls, "methods": {}}
+    a2, b2 = corpora(dev); det2 = EmbeddingDetector(enc, a2, b2, k=5)
+    S2 = {x["id"]: det2.score(x["text"], x["contexts"])["score"] for x in ev}
+    p_alt, c_alt = eval_cfg(ev, cfg_alt, R, J14, S2)
+    res["fold_sensitivity"] = {"selected": cfg_alt, "judge_call_rate": c_alt, "cascade": metrics(ev, p_alt, [0.0] * len(ev))}
     for k, p in methods.items():
         if k.startswith("selfcheck") and not J7 or k == "classifier" and not CLF:
             continue
@@ -316,6 +323,11 @@ def write_md(d, res):
            "| --- |" + " --- |" * len(next(iter(res["seed0"]["methods"].values()))["flag_rate_by_group"])]
     for k, m in res["seed0"]["methods"].items():
         md.append(f"| {k} | " + " | ".join(f"{v:.1%}" for v in m["flag_rate_by_group"].values()) + " |")
+    fs = res.get("fold_sensitivity")
+    if fs:
+        md += ["", f"교차적합 묶음 배정만 바꾼 경우: τ_low={fs['selected']['tau_low']:.3f}, τ_high={fs['selected']['tau_high']:.3f}, "
+               f"계단식 F1 {fs['cascade']['f1']:.3f}, FPR {fs['cascade']['fpr']:.3f}, 판정 호출 {fs['judge_call_rate']:.1%} "
+               f"(본 구성 τ_low={res['seed0']['selected']['tau_low']:.3f}, τ_high={res['seed0']['selected']['tau_high']:.3f})."]
     md += ["", "## (b) 반복 무작위 템플릿 분할 (dev 30% / eval 70%)", "",
            "| seed | 선택 구성 | 계단식 F1 | 계단식 FPR | 판정 호출 | 임베딩 F1 | 판정 F1 | 규칙 F1 |",
            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
