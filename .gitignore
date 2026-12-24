@@ -3,6 +3,3 @@ __pycache__/
 .pytest_cache/
 .env
 hf-cache/
-results/*/
-!results/integrity.json
-!results/integrity.md
