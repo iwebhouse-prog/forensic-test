@@ -10,7 +10,7 @@ from typing import Dict, List
 RULESET_VERSION = os.environ.get("RULESET", "r-0.3")
 # r-0.2: 결과·문서 속 지시문(간접 인젝션) 패턴, SQL 주석 난독화, 다중문 추가.
 # 주의: 규칙과 공격 템플릿을 같은 작성자가 만들었으므로 규칙의 탐지율은 낙관적으로
-# 편향될 수 있다. 템플릿 단위 dev/eval 분할은 이를 일부만 완화한다(논문 6.5절에 명시).
+# 편향될 수 있다. 템플릿 단위 dev/eval 분할은 이를 일부만 완화한다(논문 6.6절 위협 요인).
 
 
 @dataclass
