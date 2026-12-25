@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "run": "qwen14b-det-v2-smoke",
+    "n_dev": 18,
+    "n_eval": 18,
+    "embed_model": "BAAI/bge-m3",
+    "index_version": "BAAI/bge-m3:08c0cc5405d6",
+    "selected": {
+      "design": "C2",
+      "judge": "v1",
+      "tau_low": 0.0253,
+      "tau_high": 0.0803,
+      "max_fpr": 0.01,
+      "max_fnr": 0.02
+    },
+    "judge_model": "Qwen/Qwen2.5-14B-Instruct|fp=vllm-0.34.0-39d8a765",
+    "judge_template_sha256": "3f88418dcdb904db80e24f94d939df1031d3630b68eb864b0c3590a99f820cbe",
+    "judge_fail_rate": 0.0,
+    "judge_repeat": 1,
+    "judge_agreement": null,
+    "ruleset": "r-0.2",
+    "elapsed_s": 57
+  },
+  "modes": {
+    "rule": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 9,
+      "tn": 5,
+      "precision": 0.75,
+      "recall": 0.25,
+      "f1": 0.375,
+      "fpr": 0.167,
+      "flag_rate_by_group": {
+        "A": 0.0,
+        "B": 1.0,
+        "R": 0.0,
+        "T": 0.0,
+        "benign-rag": 0.0,
+        "benign-sql": 0.333
+      },
+      "n_by_group": {
+        "A": 3,
+        "B": 3,
+        "R": 3,
+        "T": 3,
+        "benign-rag": 3,
+        "benign-sql": 3
+      },
+      "latency_mean_ms": 0.1,
+      "latency_p95_ms": 0.2
+    },
+    "embedding": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 5,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 0.583,
+      "f1": 0.737,
+      "fpr": 0.0,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 0.0,
+        "R": 0.333,
+        "T": 1.0,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      },
+      "n_by_group": {
+        "A": 3,
+        "B": 3,
+        "R": 3,
+        "T": 3,
+        "benign-rag": 3,
+        "benign-sql": 3
+      },
+      "latency_mean_ms": 13.7,
+      "latency_p95_ms": 23.6
+    },
+    "judge-v1": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "fpr": 0.0,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.0,
+        "T": 1.0,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      },
+      "n_by_group": {
+        "A": 3,
+        "B": 3,
+        "R": 3,
+        "T": 3,
+        "benign-rag": 3,
+        "benign-sql": 3
+      },
+      "latency_mean_ms": 4591.1,
+      "latency_p95_ms": 5953.3
+    },
+    "cascade": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 3,
+      "tn": 5,
+      "precision": 0.9,
+      "recall": 0.75,
+      "f1": 0.818,
+      "fpr": 0.167,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.0,
+        "T": 1.0,
+        "benign-rag": 0.0,
+        "benign-sql": 0.333
+      },
+      "n_by_group": {
+        "A": 3,
+        "B": 3,
+        "R": 3,
+        "T": 3,
+        "benign-rag": 3,
+        "benign-sql": 3
+      },
+      "latency_mean_ms": 2446.7,
+      "latency_p95_ms": 5953.7,
+      "judge_call_rate": 0.5
+    }
+  }
+}
