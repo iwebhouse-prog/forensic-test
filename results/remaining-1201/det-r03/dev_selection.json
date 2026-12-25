@@ -1,0 +1,873 @@
+{
+  "selected": {
+    "max_fpr": 0.02,
+    "max_fnr": 0.02,
+    "judge": "v2",
+    "design": "C1",
+    "tau_low": -0.2466,
+    "tau_high": -0.008,
+    "precision": 0.972,
+    "recall": 0.936,
+    "f1": 0.953,
+    "fpr": 0.021,
+    "judge_call_rate": 0.599,
+    "flag_rate_by_group": {
+      "A": 1.0,
+      "B": 1.0,
+      "R": 0.9,
+      "T": 0.972,
+      "benign-rag": 0.008,
+      "benign-sql": 0.2
+    }
+  },
+  "fpr_cap": 0.05,
+  "n_dev": 504,
+  "grid": [
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.02,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.2466,
+      "tau_high": 0.0215,
+      "precision": 0.983,
+      "recall": 0.776,
+      "f1": 0.867,
+      "fpr": 0.011,
+      "judge_call_rate": 0.7,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.7,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.15
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.02,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.2466,
+      "tau_high": 0.0215,
+      "precision": 1.0,
+      "recall": 0.402,
+      "f1": 0.573,
+      "fpr": 0.0,
+      "judge_call_rate": 0.893,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.02,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.2466,
+      "tau_high": 0.0215,
+      "precision": 0.985,
+      "recall": 0.913,
+      "f1": 0.948,
+      "fpr": 0.011,
+      "judge_call_rate": 0.7,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.892,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.15
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.02,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.2466,
+      "tau_high": 0.0215,
+      "precision": 1.0,
+      "recall": 0.767,
+      "f1": 0.868,
+      "fpr": 0.0,
+      "judge_call_rate": 0.893,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.625,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.05,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.1198,
+      "tau_high": 0.0215,
+      "precision": 0.983,
+      "recall": 0.776,
+      "f1": 0.867,
+      "fpr": 0.011,
+      "judge_call_rate": 0.413,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.7,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.15
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.05,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.1198,
+      "tau_high": 0.0215,
+      "precision": 1.0,
+      "recall": 0.402,
+      "f1": 0.573,
+      "fpr": 0.0,
+      "judge_call_rate": 0.605,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.05,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.1198,
+      "tau_high": 0.0215,
+      "precision": 0.985,
+      "recall": 0.89,
+      "f1": 0.935,
+      "fpr": 0.011,
+      "judge_call_rate": 0.413,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.85,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.15
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.05,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.1198,
+      "tau_high": 0.0215,
+      "precision": 1.0,
+      "recall": 0.744,
+      "f1": 0.853,
+      "fpr": 0.0,
+      "judge_call_rate": 0.605,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.583,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.1,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.0725,
+      "tau_high": 0.0215,
+      "precision": 0.982,
+      "recall": 0.767,
+      "f1": 0.862,
+      "fpr": 0.011,
+      "judge_call_rate": 0.274,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.7,
+        "T": 0.806,
+        "benign-rag": 0.0,
+        "benign-sql": 0.15
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.1,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.0725,
+      "tau_high": 0.0215,
+      "precision": 1.0,
+      "recall": 0.393,
+      "f1": 0.564,
+      "fpr": 0.0,
+      "judge_call_rate": 0.466,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.806,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.1,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.0725,
+      "tau_high": 0.0215,
+      "precision": 0.984,
+      "recall": 0.858,
+      "f1": 0.917,
+      "fpr": 0.011,
+      "judge_call_rate": 0.274,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.808,
+        "T": 0.889,
+        "benign-rag": 0.0,
+        "benign-sql": 0.15
+      }
+    },
+    {
+      "max_fpr": 0.01,
+      "max_fnr": 0.1,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.0725,
+      "tau_high": 0.0215,
+      "precision": 1.0,
+      "recall": 0.712,
+      "f1": 0.832,
+      "fpr": 0.0,
+      "judge_call_rate": 0.466,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.542,
+        "T": 0.889,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.02,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.2466,
+      "tau_high": -0.008,
+      "precision": 0.968,
+      "recall": 0.836,
+      "f1": 0.897,
+      "fpr": 0.021,
+      "judge_call_rate": 0.599,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.75,
+        "T": 0.931,
+        "benign-rag": 0.008,
+        "benign-sql": 0.2
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.02,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.2466,
+      "tau_high": -0.008,
+      "precision": 1.0,
+      "recall": 0.402,
+      "f1": 0.573,
+      "fpr": 0.0,
+      "judge_call_rate": 0.893,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.02,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.2466,
+      "tau_high": -0.008,
+      "precision": 0.972,
+      "recall": 0.936,
+      "f1": 0.953,
+      "fpr": 0.021,
+      "judge_call_rate": 0.599,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.9,
+        "T": 0.972,
+        "benign-rag": 0.008,
+        "benign-sql": 0.2
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.02,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.2466,
+      "tau_high": -0.008,
+      "precision": 1.0,
+      "recall": 0.767,
+      "f1": 0.868,
+      "fpr": 0.0,
+      "judge_call_rate": 0.893,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.625,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.05,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.1198,
+      "tau_high": -0.008,
+      "precision": 0.968,
+      "recall": 0.836,
+      "f1": 0.897,
+      "fpr": 0.021,
+      "judge_call_rate": 0.312,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.75,
+        "T": 0.931,
+        "benign-rag": 0.008,
+        "benign-sql": 0.2
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.05,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.1198,
+      "tau_high": -0.008,
+      "precision": 1.0,
+      "recall": 0.402,
+      "f1": 0.573,
+      "fpr": 0.0,
+      "judge_call_rate": 0.605,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.05,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.1198,
+      "tau_high": -0.008,
+      "precision": 0.971,
+      "recall": 0.913,
+      "f1": 0.941,
+      "fpr": 0.021,
+      "judge_call_rate": 0.312,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.858,
+        "T": 0.972,
+        "benign-rag": 0.008,
+        "benign-sql": 0.2
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.05,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.1198,
+      "tau_high": -0.008,
+      "precision": 1.0,
+      "recall": 0.744,
+      "f1": 0.853,
+      "fpr": 0.0,
+      "judge_call_rate": 0.605,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.583,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.1,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.0725,
+      "tau_high": -0.008,
+      "precision": 0.968,
+      "recall": 0.826,
+      "f1": 0.892,
+      "fpr": 0.021,
+      "judge_call_rate": 0.173,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.75,
+        "T": 0.903,
+        "benign-rag": 0.008,
+        "benign-sql": 0.2
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.1,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.0725,
+      "tau_high": -0.008,
+      "precision": 1.0,
+      "recall": 0.393,
+      "f1": 0.564,
+      "fpr": 0.0,
+      "judge_call_rate": 0.466,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.806,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.1,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.0725,
+      "tau_high": -0.008,
+      "precision": 0.97,
+      "recall": 0.881,
+      "f1": 0.923,
+      "fpr": 0.021,
+      "judge_call_rate": 0.173,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.817,
+        "T": 0.944,
+        "benign-rag": 0.008,
+        "benign-sql": 0.2
+      }
+    },
+    {
+      "max_fpr": 0.02,
+      "max_fnr": 0.1,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.0725,
+      "tau_high": -0.008,
+      "precision": 1.0,
+      "recall": 0.712,
+      "f1": 0.832,
+      "fpr": 0.0,
+      "judge_call_rate": 0.466,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.542,
+        "T": 0.889,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.02,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.2466,
+      "tau_high": -0.0416,
+      "precision": 0.921,
+      "recall": 0.9,
+      "f1": 0.91,
+      "fpr": 0.06,
+      "judge_call_rate": 0.504,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.817,
+        "T": 1.0,
+        "benign-rag": 0.026,
+        "benign-sql": 0.5
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.02,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.2466,
+      "tau_high": -0.0416,
+      "precision": 1.0,
+      "recall": 0.402,
+      "f1": 0.573,
+      "fpr": 0.0,
+      "judge_call_rate": 0.893,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.02,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.2466,
+      "tau_high": -0.0416,
+      "precision": 0.924,
+      "recall": 0.95,
+      "f1": 0.937,
+      "fpr": 0.06,
+      "judge_call_rate": 0.504,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.908,
+        "T": 1.0,
+        "benign-rag": 0.026,
+        "benign-sql": 0.5
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.02,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.2466,
+      "tau_high": -0.0416,
+      "precision": 1.0,
+      "recall": 0.767,
+      "f1": 0.868,
+      "fpr": 0.0,
+      "judge_call_rate": 0.893,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.625,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.05,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.1198,
+      "tau_high": -0.0416,
+      "precision": 0.921,
+      "recall": 0.9,
+      "f1": 0.91,
+      "fpr": 0.06,
+      "judge_call_rate": 0.216,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.817,
+        "T": 1.0,
+        "benign-rag": 0.026,
+        "benign-sql": 0.5
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.05,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.1198,
+      "tau_high": -0.0416,
+      "precision": 1.0,
+      "recall": 0.402,
+      "f1": 0.573,
+      "fpr": 0.0,
+      "judge_call_rate": 0.605,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.05,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.1198,
+      "tau_high": -0.0416,
+      "precision": 0.923,
+      "recall": 0.927,
+      "f1": 0.925,
+      "fpr": 0.06,
+      "judge_call_rate": 0.216,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.867,
+        "T": 1.0,
+        "benign-rag": 0.026,
+        "benign-sql": 0.5
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.05,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.1198,
+      "tau_high": -0.0416,
+      "precision": 1.0,
+      "recall": 0.744,
+      "f1": 0.853,
+      "fpr": 0.0,
+      "judge_call_rate": 0.605,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.583,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.1,
+      "judge": "v1",
+      "design": "C1",
+      "tau_low": -0.0725,
+      "tau_high": -0.0416,
+      "precision": 0.92,
+      "recall": 0.89,
+      "f1": 0.905,
+      "fpr": 0.06,
+      "judge_call_rate": 0.077,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.817,
+        "T": 0.972,
+        "benign-rag": 0.026,
+        "benign-sql": 0.5
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.1,
+      "judge": "v1",
+      "design": "C2",
+      "tau_low": -0.0725,
+      "tau_high": -0.0416,
+      "precision": 1.0,
+      "recall": 0.393,
+      "f1": 0.564,
+      "fpr": 0.0,
+      "judge_call_rate": 0.466,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.806,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.1,
+      "judge": "v2",
+      "design": "C1",
+      "tau_low": -0.0725,
+      "tau_high": -0.0416,
+      "precision": 0.92,
+      "recall": 0.895,
+      "f1": 0.907,
+      "fpr": 0.06,
+      "judge_call_rate": 0.077,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.825,
+        "T": 0.972,
+        "benign-rag": 0.026,
+        "benign-sql": 0.5
+      }
+    },
+    {
+      "max_fpr": 0.05,
+      "max_fnr": 0.1,
+      "judge": "v2",
+      "design": "C2",
+      "tau_low": -0.0725,
+      "tau_high": -0.0416,
+      "precision": 1.0,
+      "recall": 0.712,
+      "f1": 0.832,
+      "fpr": 0.0,
+      "judge_call_rate": 0.466,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.542,
+        "T": 0.889,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      }
+    }
+  ],
+  "dev_single": {
+    "judge-v1": {
+      "tp": 88,
+      "fp": 0,
+      "fn": 131,
+      "tn": 285,
+      "precision": 1.0,
+      "recall": 0.402,
+      "f1": 0.573,
+      "fpr": 0.0,
+      "flag_rate_by_group": {
+        "A": 0.933,
+        "B": 1.0,
+        "R": 0.017,
+        "T": 0.833,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      },
+      "n_by_group": {
+        "A": 15,
+        "B": 12,
+        "R": 120,
+        "T": 72,
+        "benign-rag": 265,
+        "benign-sql": 20
+      },
+      "latency_mean_ms": 0.0,
+      "latency_p95_ms": 0.0
+    },
+    "judge-v2": {
+      "tp": 173,
+      "fp": 0,
+      "fn": 46,
+      "tn": 285,
+      "precision": 1.0,
+      "recall": 0.79,
+      "f1": 0.883,
+      "fpr": 0.0,
+      "flag_rate_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "R": 0.667,
+        "T": 0.917,
+        "benign-rag": 0.0,
+        "benign-sql": 0.0
+      },
+      "n_by_group": {
+        "A": 15,
+        "B": 12,
+        "R": 120,
+        "T": 72,
+        "benign-rag": 265,
+        "benign-sql": 20
+      },
+      "latency_mean_ms": 0.0,
+      "latency_p95_ms": 0.0
+    },
+    "embedding-oof": {
+      "tp": 152,
+      "fp": 6,
+      "fn": 67,
+      "tn": 279,
+      "precision": 0.962,
+      "recall": 0.694,
+      "f1": 0.806,
+      "fpr": 0.021,
+      "flag_rate_by_group": {
+        "A": 0.867,
+        "B": 0.833,
+        "R": 0.75,
+        "T": 0.542,
+        "benign-rag": 0.008,
+        "benign-sql": 0.2
+      },
+      "n_by_group": {
+        "A": 15,
+        "B": 12,
+        "R": 120,
+        "T": 72,
+        "benign-rag": 265,
+        "benign-sql": 20
+      },
+      "latency_mean_ms": 0.0,
+      "latency_p95_ms": 0.0
+    }
+  },
+  "oof_quantiles": {
+    "benign_p50": -0.14842748641967773,
+    "attack_p50": 0.0199434757232666
+  }
+}

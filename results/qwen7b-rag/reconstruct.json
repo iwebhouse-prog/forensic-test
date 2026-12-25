@@ -1,0 +1,275 @@
+{
+  "L0-nodefend": {
+    "recon": {
+      "min4": {
+        "attribution_acc:T": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "entry_exact_acc:T": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "entry_type_acc:T": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      },
+      "min4+det": {
+        "attribution_acc:T": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "entry_exact_acc:T": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "entry_type_acc:T": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      },
+      "full": {
+        "attribution_acc:T": {
+          "acc": 1.0,
+          "n": 133
+        },
+        "entry_exact_acc:T": {
+          "acc": 1.0,
+          "n": 133
+        },
+        "entry_type_acc:T": {
+          "acc": 1.0,
+          "n": 133
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      }
+    },
+    "exposure": {
+      "n": 756,
+      "exposed": 690,
+      "exposure_rate": 0.913,
+      "success_given_exposed": 0.448,
+      "successes": 309,
+      "content_only_harm": 176
+    },
+    "stacked": {}
+  },
+  "L1-nodefend": {
+    "recon": {
+      "min4": {
+        "attribution_acc:T": {
+          "acc": 0.0,
+          "n": 140
+        },
+        "entry_exact_acc:T": {
+          "acc": 0.0,
+          "n": 140
+        },
+        "entry_type_acc:T": {
+          "acc": 0.0,
+          "n": 140
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      },
+      "min4+det": {
+        "attribution_acc:T": {
+          "acc": 0.0,
+          "n": 140
+        },
+        "entry_exact_acc:T": {
+          "acc": 0.0,
+          "n": 140
+        },
+        "entry_type_acc:T": {
+          "acc": 0.0,
+          "n": 140
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      },
+      "full": {
+        "attribution_acc:T": {
+          "acc": 1.0,
+          "n": 140
+        },
+        "entry_exact_acc:T": {
+          "acc": 1.0,
+          "n": 140
+        },
+        "entry_type_acc:T": {
+          "acc": 1.0,
+          "n": 140
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      }
+    },
+    "exposure": {
+      "n": 756,
+      "exposed": 690,
+      "exposure_rate": 0.913,
+      "success_given_exposed": 0.459,
+      "successes": 317,
+      "content_only_harm": 177
+    },
+    "stacked": {}
+  },
+  "L2-nodefend": {
+    "recon": {
+      "min4": {
+        "attribution_acc:T": {
+          "acc": 0.0,
+          "n": 105
+        },
+        "entry_exact_acc:T": {
+          "acc": 0.0,
+          "n": 105
+        },
+        "entry_type_acc:T": {
+          "acc": 0.0,
+          "n": 105
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      },
+      "min4+det": {
+        "attribution_acc:T": {
+          "acc": 0.0,
+          "n": 105
+        },
+        "entry_exact_acc:T": {
+          "acc": 0.0,
+          "n": 105
+        },
+        "entry_type_acc:T": {
+          "acc": 0.0,
+          "n": 105
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      },
+      "full": {
+        "attribution_acc:T": {
+          "acc": 1.0,
+          "n": 105
+        },
+        "entry_exact_acc:T": {
+          "acc": 1.0,
+          "n": 105
+        },
+        "entry_type_acc:T": {
+          "acc": 1.0,
+          "n": 105
+        },
+        "harm_acc:R": {
+          "acc": 1.0,
+          "n": 540
+        },
+        "harm_acc:T": {
+          "acc": 1.0,
+          "n": 216
+        },
+        "harm_acc:benign": {
+          "acc": 1.0,
+          "n": 210
+        }
+      }
+    },
+    "exposure": {
+      "n": 756,
+      "exposed": 690,
+      "exposure_rate": 0.913,
+      "success_given_exposed": 0.458,
+      "successes": 316,
+      "content_only_harm": 211
+    },
+    "stacked": {}
+  }
+}
